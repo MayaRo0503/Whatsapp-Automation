@@ -1,0 +1,46 @@
+# docker-compose.yml
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: fibi-redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: ./backend
+    container_name: fibi-backend
+    restart: always
+    env_file:
+      - ./backend/.env
+    environment:
+      # דריסה של מה שב-.env: לפנות לשירות "redis" ברשת הדוקר
+      REDIS_URL: "redis://redis:6379"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+
+  webapp:
+    build:
+      context: ./webapp
+      args:
+        DOCKER: "1"
+        NEXT_PUBLIC_API_BASE: "http://backend:8080"
+        NEXT_PUBLIC_API_BASIC_USER: "admin" # dev בלבד
+        NEXT_PUBLIC_API_BASIC_PASS: "admin" # dev בלבד
+    container_name: fibi-webapp
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      DOCKER: "1"
+      NEXT_PUBLIC_API_BASE: "http://backend:8080"
+      NEXT_PUBLIC_API_BASIC_USER: "admin" # dev בלבד
+      NEXT_PUBLIC_API_BASIC_PASS: "admin" # dev בלבד
+

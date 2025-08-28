@@ -1,0 +1,38 @@
+# כלליות
+node_modules/
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# סודות וקונפיג
+.env
+*.env
+.env.*
+.env.local
+.env.development
+.env.production
+.env.test
+
+# מפתחות/קרדיטנצ'לס מקומיים
+creds/
+**/creds/
+*.pem
+*.key
+*.p12
+*.crt
+*.der
+*.enc
+*.keystore
+*.jks
+
+# בניות מקומיות
+.next/
+out/
+dist/
+build/
+
+# Docker artifacts אופציונלי
+*.env.docker
